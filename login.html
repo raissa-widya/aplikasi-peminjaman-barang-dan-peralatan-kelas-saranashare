@@ -60,6 +60,7 @@
                         </div>
                     </div>
                     <button type="submit" class="w-full bg-[#1d5c8a] hover:bg-[#164a70] text-white font-semibold py-2 rounded transition">Masuk sebagai Petugas</button>
+                    <p class="text-center text-sm text-gray-600">Petugas baru? <button type="button" onclick="setMode('daftar-petugas')" class="text-[#1d5c8a] font-semibold hover:underline">Daftar</button></p>
                 </form>
 
                 <!-- FORM LOGIN PEMINJAM -->
@@ -114,6 +115,33 @@
                     </div>
                     <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-2 rounded transition">Daftar</button>
                     <p class="text-center text-sm text-gray-600">Sudah punya akun? <button type="button" onclick="setMode('peminjam')" class="text-[#1d5c8a] font-semibold hover:underline">Masuk</button></p>
+                </form>
+
+                <!-- FORM DAFTAR PETUGAS -->
+                <form id="form-daftar-petugas" onsubmit="submitDaftarPetugas(event)" class="hidden space-y-3" autocomplete="off">
+                    <h2 class="font-bold text-gray-800">Daftar Akun Petugas</h2>
+                    <div>
+                        <label for="dp-user" class="text-xs font-semibold text-gray-600">Username</label>
+                        <input type="text" id="dp-user" class="w-full p-2 border border-gray-300 rounded text-sm focus:outline-none focus:border-blue-500">
+                    </div>
+                    <div>
+                        <label for="dp-nama" class="text-xs font-semibold text-gray-600">Nama Lengkap</label>
+                        <input type="text" id="dp-nama" class="w-full p-2 border border-gray-300 rounded text-sm focus:outline-none focus:border-blue-500">
+                    </div>
+                    <div>
+                        <label for="dp-kode" class="text-xs font-semibold text-gray-600">Kode Pendaftaran Petugas (dari admin)</label>
+                        <input type="password" id="dp-kode" class="w-full p-2 border border-gray-300 rounded text-sm focus:outline-none focus:border-blue-500">
+                    </div>
+                    <div>
+                        <label for="dp-pass" class="text-xs font-semibold text-gray-600">Password (min. 6 karakter)</label>
+                        <input type="password" id="dp-pass" autocomplete="new-password" class="w-full p-2 border border-gray-300 rounded text-sm focus:outline-none focus:border-blue-500">
+                    </div>
+                    <div>
+                        <label for="dp-pass2" class="text-xs font-semibold text-gray-600">Ulangi Password</label>
+                        <input type="password" id="dp-pass2" autocomplete="new-password" class="w-full p-2 border border-gray-300 rounded text-sm focus:outline-none focus:border-blue-500">
+                    </div>
+                    <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-2 rounded transition">Daftar sebagai Petugas</button>
+                    <p class="text-center text-sm text-gray-600">Sudah punya akun? <button type="button" onclick="setMode('petugas')" class="text-[#1d5c8a] font-semibold hover:underline">Masuk</button></p>
                 </form>
 
                 <!-- Info akun demo (hapus blok ini saat sudah dipakai sungguhan) -->
@@ -442,11 +470,9 @@
 
         /* Akun petugas (demo, sisi frontend saja).
            Saat backend sudah ada, ganti dengan pengecekan ke server. */
-        const PETUGAS = [
-            { username: 'petugas', password: 'petugas123', nama: 'Petugas Barang' }
-        ];
+        const PETUGAS = []; // dicek di server
 
-        const DASHBOARD = { petugas: 'FE.html', peminjam: 'peminjam.html' };
+        const DASHBOARD = { petugas: 'petugas.html', peminjam: 'peminjam.html' };
         let mode = 'petugas';
 
         /* ---------- util ---------- */
@@ -563,5 +589,6 @@
         }
         init();
     </script>
+    <script src="api.js?v=3"></script>
 </body>
 </html>
